@@ -1,6 +1,6 @@
 # 🏟️ 小小職棒王：國小四年級棒球互動教學樂園 ＆《MLB 勁旅對決 3D》旗艦版 (Baseball Kids Academy)
 
-> **最新版本**：`v2.7.0 MLB Rivals 實戰深度＆再見逆轉版`  
+> **最新版本**：`v2.9.0 MLB Rivals 操控重設計＆3D人物精細進化版`  
 > 專為**國小四年級學童與棒球迷**打造的互動式棒球教學與《MLB 勁旅對決 (MLB Rivals)》頂級電視轉播 3D 實戰對決網頁遊戲！全面支援電腦、手機與平板單指一鍵暢玩！
 
 ## 🎮 線上直接玩 (GitHub Pages)
@@ -8,6 +8,48 @@
 👉 **點此直接開啟網頁遊玩：[https://zhijaysun0915.github.io/baseball-kids-academy/](https://zhijaysun0915.github.io/baseball-kids-academy/)**
 
 *(支援電腦、平板與手機瀏覽器直接開啟，無須安裝任何程式)*
+
+---
+
+## 🌟 v2.9.0《MLB 勁旅對決 3D》操控重設計＆賽制擴充亮點
+
+- **Cel-Shaded 3D 立體球員與蹲捕捕手**：全面升級立體球員渲染引擎，本壘後方加入蹲捕 3D 捕手與手套接球動態。
+- **五大遊玩賽制**：除了 `🔥 6局逆轉`、`⚡ 3局快打`、`🏟️ 9局正規` 外，新增 **`💥 全壘打大賽 (Home Run Derby)`** 與 **`🎯 精準投球挑戰 (Ace Challenge)`**。
+- **投打分離精準操控與綠圈同步揮棒**：優化縮圈重合變綠同步判定與慢速投球節奏，點擊螢幕或空白鍵即可直覺開球／揮棒。
+- **電視轉播級 3D 棒球教學引擎**（[academy-broadcast.js](file:///Users/jaysun/Downloads/baseball-kids-academy/academy-broadcast.js)）：投球物理、守備、打擊與跑壘四大教學單元全面升級為 TV 轉播級 3D 立體圖解。
+
+---
+
+## 📜 版本演進與 Issue / 修復歷史記錄 (Changelog)
+
+> **GitHub Issues 狀態**：目前線上 Repo（`zhijaysun0915/baseball-kids-academy`）開啟／已關閉 Issues 為 `0` 筆，所有功能開發與體驗修復皆直接透過以下 Commit 追蹤。
+
+| 日期 | Commit | 版本 / 主題 | 重點內容與解決問題 |
+| :--- | :--- | :--- | :--- |
+| 2026-11-19 | `16beb38` | **v2.9.0 賽制擴充** | 新增 `💥 全壘打大賽 (Home Run Derby)` 與 `🎯 精準投球挑戰 (Ace Challenge)` 模式 |
+| 2026-11-13 | `11ef7c4` | **v2.9.0 操控與 3D 人物進化** | 重設計 Rivals 3D 投打分離操控、綠圈同步揮棒判定、Cel-Shaded 3D 球員與蹲捕捕手 |
+| 2026-11-13 | `3f92980` | **道奇白天轉播視覺對齊** | 對標《MLB 勁旅對決 3D》道奇球場白天轉播視覺與 `960x540` 電視介面引擎 |
+| 2026-11-13 | `a877cb1` | **教學單元 3D 轉播化** | 新增 `academy-broadcast.js`，將四大棒球教學單元升級為 TV 轉播級 3D 立體圖解 |
+| 2026-11-10 | `ca4a207` | **防快取修復** | 加入防快取 meta 標籤與版本號標示，並在頂端新增直接切換至 3D 棒球教學按鈕 |
+| 2026-11-10 | `3d61998` | **教學圖解視覺升級** | 升級後續棒球教學圖解視覺至 MLB 轉播 3D 風格 |
+| 2026-11-09 | `0aa7ed8` / `cdb7b8b` | **v2.7.0 實戰深度＆再見逆轉** | 新增三大賽制、突破僵局制、再見慶祝與 Box Score、確信步 HR 鏡頭、Statcast 追蹤 HUD、9 支 MLB 球隊 |
+| 2026-11-07 | `ebe24bd` / `64c535e` | **v2.6.0 一鍵慢速暢玩** | 修復投打節奏過快問題：加入投手抬腿蓄力預告 (`Windup`)、三段節奏切換、一鍵縮圈打擊與防誤觸偏移 |
+| 2026-11-07 | `900dc27` | **v2.5.0 旗艦版視覺對齊** | 1:1 還原道奇球場白天場景、官方 Scorebug、Signature 球員卡與大谷二刀流切換 |
+| 2026-11-06 | `f65893e` | **Rivals 對決模式上線** | 新增 MLB Rivals 風格實戰對決（縮圈投球、QTE 飛撲守備與滑壘） |
+| 2026-11-06 | `7df2c93` ~ `29cbaed` | **v1.0 初版與物理引擎** | 建立四年級棒球互動教學、3D 馬格努斯效應投球與草皮滾動摩擦物理 |
+
+---
+
+## ✅ 相關驗證記錄 (Verification Log)
+
+- **JavaScript 語法檢查（2026-12-02）**：
+  - `node --check rivals-game.js` ➔ 通過（Exit Code 0）
+  - `node --check academy-broadcast.js` ➔ 通過（Exit Code 0）
+- **GitHub Pages 線上部署檢查（2026-12-02）**：
+  - `curl -sI https://zhijaysun0915.github.io/baseball-kids-academy/` ➔ `HTTP/2 200`
+  - 線上網頁 HTML 內容已確認包含 `v2.9.0` 標題、徽章與即時戰況列。
+- **瀏覽器自動化截圖說明**：
+  - 本次嘗試透過 Chrome DevTools MCP 自動開啟線上頁面擷取實機畫面時，因本機環境讀取 `/Users/jaysun/Library/Application Support/Google/Chrome/DevToolsActivePort` 回傳 `EPERM: operation not permitted`（Chrome 遠端偵錯權限未開啟），故未能自動產出截圖；待於 Chrome 開啟 `chrome://inspect/#remote-debugging` 後即可重新擷取畫面。
 
 ---
 
