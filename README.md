@@ -16,16 +16,18 @@
 - **Cel-Shaded 3D 立體球員與蹲捕捕手**：全面升級立體球員渲染引擎，本壘後方加入蹲捕 3D 捕手與手套接球動態。
 - **五大遊玩賽制**：除了 `🔥 6局逆轉`、`⚡ 3局快打`、`🏟️ 9局正規` 外，新增 **`💥 全壘打大賽 (Home Run Derby)`** 與 **`🎯 精準投球挑戰 (Ace Challenge)`**。
 - **投打分離精準操控與綠圈同步揮棒**：優化縮圈重合變綠同步判定與慢速投球節奏，點擊螢幕或空白鍵即可直覺開球／揮棒。
-- **電視轉播級 3D 棒球教學引擎**（[academy-broadcast.js](file:///Users/jaysun/Downloads/baseball-kids-academy/academy-broadcast.js)）：投球物理、守備、打擊與跑壘四大教學單元全面升級為 TV 轉播級 3D 立體圖解。
+- **電視轉播級 3D 棒球教學引擎**（[academy-broadcast.js](academy-broadcast.js)）：投球物理、守備、打擊與跑壘四大教學單元全面升級為 TV 轉播級 3D 立體圖解。
 
 ---
 
 ## 📜 版本演進與 Issue / 修復歷史記錄 (Changelog)
 
-> **GitHub Issues 狀態**：目前線上 Repo（`zhijaysun0915/baseball-kids-academy`）開啟／已關閉 Issues 為 `0` 筆，所有功能開發與體驗修復皆直接透過以下 Commit 追蹤。
+> **GitHub Issues ＆ 完整文件**：已建立 [GitHub Issues (#1–#6)](https://github.com/zhijaysun0915/baseball-kids-academy/issues?q=is%3Aissue) 追蹤各階段需求、部署排解、物理校準與 QA 驗證；完整歷程與技術排解請見 [`docs/ISSUE_HISTORY.md`](docs/ISSUE_HISTORY.md)。
 
 | 日期 | Commit | 版本 / 主題 | 重點內容與解決問題 |
 | :--- | :--- | :--- | :--- |
+| 2026-12-02 | *(最新)* | **v2.9.0 QA 驗證與物理校準** | 校準 `computePitchTrajectory` 重力／馬格努斯基準線、新增 [`scripts/verify_app.mjs`](scripts/verify_app.mjs) 自動化測試與 9 張實機截圖、補齊 [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) 與 [`docs/ISSUE_HISTORY.md`](docs/ISSUE_HISTORY.md) |
+| 2026-12-02 | `4abe9da` | **v2.9.0 文件同步** | 更新 `README.md` 記錄 `v2.9.0` 狀態與基礎驗證 |
 | 2026-11-19 | `16beb38` | **v2.9.0 賽制擴充** | 新增 `💥 全壘打大賽 (Home Run Derby)` 與 `🎯 精準投球挑戰 (Ace Challenge)` 模式 |
 | 2026-11-13 | `11ef7c4` | **v2.9.0 操控與 3D 人物進化** | 重設計 Rivals 3D 投打分離操控、綠圈同步揮棒判定、Cel-Shaded 3D 球員與蹲捕捕手 |
 | 2026-11-13 | `3f92980` | **道奇白天轉播視覺對齊** | 對標《MLB 勁旅對決 3D》道奇球場白天轉播視覺與 `960x540` 電視介面引擎 |
@@ -40,16 +42,23 @@
 
 ---
 
-## ✅ 相關驗證記錄 (Verification Log)
+## ✅ 相關驗證記錄 ＆ 實機畫面預覽 (Verification Log & Screenshots)
 
-- **JavaScript 語法檢查（2026-12-02）**：
-  - `node --check rivals-game.js` ➔ 通過（Exit Code 0）
-  - `node --check academy-broadcast.js` ➔ 通過（Exit Code 0）
-- **GitHub Pages 線上部署檢查（2026-12-02）**：
-  - `curl -sI https://zhijaysun0915.github.io/baseball-kids-academy/` ➔ `HTTP/2 200`
-  - 線上網頁 HTML 內容已確認包含 `v2.9.0` 標題、徽章與即時戰況列。
-- **瀏覽器自動化截圖說明**：
-  - 本次嘗試透過 Chrome DevTools MCP 自動開啟線上頁面擷取實機畫面時，因本機環境讀取 `/Users/jaysun/Library/Application Support/Google/Chrome/DevToolsActivePort` 回傳 `EPERM: operation not permitted`（Chrome 遠端偵錯權限未開啟），故未能自動產出截圖；待於 Chrome 開啟 `chrome://inspect/#remote-debugging` 後即可重新擷取畫面。
+已透過 [`scripts/verify_app.mjs`](scripts/verify_app.mjs)（Node.js `v24` + Headless Chrome CDP，`1440×980`）完成全站自動化驗證，詳細數據與全 9 張驗證畫面請見 **[`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md)**：
+
+- **靜態語法與 DOM 完整性（2026-12-02）**：`index.html` 內嵌腳本、`rivals-game.js`、`academy-broadcast.js` 語法全數通過；全站 `162` 個 DOM ID 遺失參照 `0` 個。
+- **物理數值實測**：四縫線 (`92 km/h, 2000 RPM`) 馬格努斯上浮 **`+42 cm`**、曲球 (`68 km/h, 2200 RPM`) 前旋下墜 **`-61 cm`** 且不誤觸地面、挖地瓜球正確反彈；擊球 (`18°, 105 km/h`) 飛行 `50 m` ＋ 彈跳 `3 次` 滾動至總距離 **`74 m`**。
+- **E2E 功能與 Runtime 健康度**：5 大賽制（`clutch` / `3inn` / `9inn` / `derby` / `ace`）、投手縮圈放球、3D 追球 Statcast HUD、隨堂挑戰賽 (`得分：5 / 5`) 全數通過；`consoleErrors: 0`、`pageExceptions: 0`。
+- **GitHub Pages 線上部署**：`https://zhijaysun0915.github.io/baseball-kids-academy/` 驗證回傳 `HTTP 200 OK`。
+
+### 📸 v2.9.0 實機驗證畫面精選
+| 6局逆轉打擊對決（道奇球場白天 3D） | 精準投球挑戰（縮圈放球＆橫掃滑球） | 全壘打大賽（Home Run Derby） |
+| :---: | :---: | :---: |
+| ![v2.9.0 打擊對決](docs/screenshots/01_rivals_v290_duel_batter.png) | ![v2.9.0 精準投球](docs/screenshots/02_rivals_v290_pitcher_ace.png) | ![v2.9.0 全壘打大賽](docs/screenshots/03_rivals_v290_hr_derby.png) |
+
+| 3D 全景追球 ＆ Statcast 物理軌跡 | TV 轉播級 3D 投球物理實驗室 | TV 轉播級 3D 打擊與 75m 滾動模擬 |
+| :---: | :---: | :---: |
+| ![v2.9.0 全景追球](docs/screenshots/04_rivals_v290_stadium_physics.png) | ![3D 投球物理](docs/screenshots/05_academy_pitching_3d.png) | ![3D 打擊滾動物理](docs/screenshots/07_academy_batting_3d.png) |
 
 ---
 

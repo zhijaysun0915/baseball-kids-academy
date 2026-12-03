@@ -1242,12 +1242,15 @@
 
       const targetX = (targetCol - 1) * 0.22;
       let targetZ = 0.92 - targetRow * 0.24;
-      if (targetRow === 3) targetZ = -0.18;
+      if (targetRow === 3) targetZ = -0.35;
 
       const x0 = -0.12, y0 = 0, z0 = 1.48;
-      const gravityDropEst = 0.5 * 9.81 * flightTimeEst * flightTimeEst * 0.55;
+      const spinFactor = (rpm / 1800) * 0.095;
+      // Compensate full gravity drop plus partial vertical Magnus break (except intentional dirt pitch)
+      const gravityDropEst = 0.5 * 9.81 * flightTimeEst * flightTimeEst * 1.03;
+      const magnusLiftEst = targetRow === 3 ? 0 : 0.5 * (spinFactor * info.spinZ * v0) * flightTimeEst * flightTimeEst * 0.65;
       const vx0 = (targetX - x0) / flightTimeEst;
-      const vz0 = (targetZ + gravityDropEst - z0) / flightTimeEst;
+      const vz0 = (targetZ + gravityDropEst - magnusLiftEst - z0) / flightTimeEst;
       const vy0 = Math.sqrt(Math.max(10, v0 * v0 - vx0 * vx0 - vz0 * vz0));
 
       const dt = 0.008;
@@ -1259,7 +1262,6 @@
       let gx = x0, gy = y0, gz = z0;
       let gvx = vx0, gvy = vy0, gvz = vz0;
 
-      const spinFactor = (rpm / 1800) * 0.16;
       let bounced = false;
       let bounceCount = 0;
 
@@ -1302,9 +1304,10 @@
           }
         }
 
-        gvx += (-0.0045 * speed * gvx) * dt;
-        gvy += (-0.0045 * speed * gvy) * dt;
-        gvz += (-9.81 - 0.0045 * speed * gvz) * dt;
+        const gspeed = Math.sqrt(gvx * gvx + gvy * gvy + gvz * gvz);
+        gvx += (-0.0045 * gspeed * gvx) * dt;
+        gvy += (-0.0045 * gspeed * gvy) * dt;
+        gvz += (-9.81 - 0.0045 * gspeed * gvz) * dt;
         gx += gvx * dt;
         gy += gvy * dt;
         gz += gvz * dt;
